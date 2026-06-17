@@ -1,8 +1,11 @@
 /* CSS Variables for Premium Styling */
 :root {
     --bg-base: #090d16;
+    --bg-header: rgba(10, 15, 26, 0.85);
     --bg-surface: rgba(17, 24, 39, 0.7);
     --bg-surface-hover: rgba(31, 41, 55, 0.85);
+    --bg-hover: rgba(255, 255, 255, 0.04);
+    --bg-input: rgba(255, 255, 255, 0.03);
     --border-color: rgba(255, 255, 255, 0.08);
     --border-color-focus: rgba(59, 130, 246, 0.5);
     
@@ -32,6 +35,102 @@
     
     --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Logo styling */
+    --logo-gradient: linear-gradient(to right, #ffffff, #9ca3af);
+    --bolt-bg: #090d16;
+    
+    /* Composer pane and X Preview */
+    --bg-composer: rgba(10, 15, 26, 0.5);
+    --bg-instruction: rgba(255, 255, 255, 0.02);
+    --bg-glow-opacity: 0.15;
+    
+    /* Inline code blocks */
+    --code-bg: rgba(0, 0, 0, 0.3);
+    --code-border: rgba(255, 255, 255, 0.05);
+    
+    /* Buttons */
+    --bg-btn-secondary: rgba(255, 255, 255, 0.05);
+    --bg-btn-secondary-hover: rgba(255, 255, 255, 0.1);
+    
+    /* Note Card Hover styling */
+    --border-hover: rgba(255, 255, 255, 0.15);
+    --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.25);
+    
+    /* X/Twitter Preview Shell - Dark Theme defaults */
+    --tweet-bg: #000000;
+    --tweet-border: #2f3336;
+    --tweet-display-name: #e7e9ea;
+    --tweet-username: #71767b;
+    --tweet-avatar-bg: linear-gradient(135deg, #1e293b, #0f172a);
+    --tweet-textarea-color: #e7e9ea;
+    --tweet-progress-bg: #1e293b;
+}
+
+/* Light Theme Variables Switch */
+[data-theme="light"] {
+    --bg-base: #f8fafc;
+    --bg-header: rgba(255, 255, 255, 0.85);
+    --bg-surface: rgba(255, 255, 255, 0.8);
+    --bg-surface-hover: rgba(241, 245, 249, 0.95);
+    --bg-hover: rgba(0, 0, 0, 0.04);
+    --bg-input: rgba(0, 0, 0, 0.02);
+    --border-color: rgba(0, 0, 0, 0.08);
+    --border-color-focus: rgba(59, 130, 246, 0.5);
+    
+    --primary: #2563eb;
+    --primary-glow: rgba(37, 99, 235, 0.15);
+    --primary-hover: #1d4ed8;
+    
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --text-inverse: #ffffff;
+    
+    /* Category Colors tweaked for readability on white/light gray */
+    --color-feature: #0891b2;
+    --color-feature-bg: rgba(8, 145, 178, 0.08);
+    
+    --color-announcement: #d97706;
+    --color-announcement-bg: rgba(217, 119, 6, 0.08);
+    
+    --color-changed: #7c3aed;
+    --color-changed-bg: rgba(124, 58, 237, 0.08);
+    
+    --color-deprecated: #dc2626;
+    --color-deprecated-bg: rgba(220, 38, 38, 0.08);
+    
+    --color-fixed: #059669;
+    --color-fixed-bg: rgba(5, 150, 105, 0.08);
+    
+    /* Logo styling */
+    --logo-gradient: linear-gradient(to right, #0f172a, #475569);
+    --bolt-bg: #ffffff;
+    
+    /* Composer pane and X Preview */
+    --bg-composer: rgba(255, 255, 255, 0.45);
+    --bg-instruction: rgba(0, 0, 0, 0.02);
+    --bg-glow-opacity: 0.06;
+    
+    /* Inline code blocks */
+    --code-bg: rgba(0, 0, 0, 0.05);
+    --code-border: rgba(0, 0, 0, 0.05);
+    
+    /* Buttons */
+    --bg-btn-secondary: rgba(0, 0, 0, 0.05);
+    --bg-btn-secondary-hover: rgba(0, 0, 0, 0.08);
+    
+    /* Note Card Hover styling */
+    --border-hover: rgba(0, 0, 0, 0.12);
+    --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.06);
+    
+    /* X/Twitter Preview Shell - Light Theme */
+    --tweet-bg: #ffffff;
+    --tweet-border: #eff3f4;
+    --tweet-display-name: #0f1419;
+    --tweet-username: #536471;
+    --tweet-avatar-bg: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    --tweet-textarea-color: #0f1419;
+    --tweet-progress-bg: #eff3f4;
 }
 
 /* Reset and Global Styles */
@@ -60,7 +159,7 @@ body {
     border-radius: 50%;
     filter: blur(140px);
     z-index: -1;
-    opacity: 0.15;
+    opacity: var(--bg-glow-opacity);
     pointer-events: none;
 }
 .bg-glow-1 {
@@ -102,7 +201,7 @@ body {
 
 /* Header & Sidebar */
 .app-header {
-    background: rgba(10, 15, 26, 0.85);
+    background: var(--bg-header);
     border-right: 1px solid var(--border-color);
     padding: 2rem 1.5rem;
     display: flex;
@@ -118,7 +217,84 @@ body {
 .logo-area {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+.logo-brand {
+    display: flex;
+    align-items: center;
     gap: 1rem;
+}
+
+/* Theme Toggle Button Styles */
+.theme-toggle {
+    position: relative;
+    width: 48px;
+    height: 24px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 4px;
+    outline: none;
+    transition: var(--transition-normal);
+}
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+.theme-toggle-slider {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    transition: var(--transition-normal);
+    z-index: 2;
+}
+.theme-toggle-icon-dark,
+.theme-toggle-icon-light {
+    font-size: 0.7rem;
+    z-index: 1;
+    transition: var(--transition-normal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+}
+.theme-toggle-icon-dark {
+    color: var(--color-changed);
+}
+.theme-toggle-icon-light {
+    color: var(--color-announcement);
+    opacity: 0.3;
+}
+
+/* Light Theme overrides for the toggle switch itself */
+[data-theme="light"] .theme-toggle {
+    background: rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+[data-theme="light"] .theme-toggle:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+[data-theme="light"] .theme-toggle-slider {
+    transform: translateX(24px);
+    background: var(--primary);
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+}
+[data-theme="light"] .theme-toggle-icon-dark {
+    opacity: 0.3;
+}
+[data-theme="light"] .theme-toggle-icon-light {
+    opacity: 1;
 }
 .logo-icon {
     position: relative;
@@ -139,7 +315,7 @@ body {
     right: -3px;
     font-size: 0.75rem;
     color: #eab308;
-    background: #090d16;
+    background: var(--bolt-bg);
     padding: 2px;
     border-radius: 50%;
 }
@@ -148,7 +324,7 @@ body {
     font-size: 1.35rem;
     font-weight: 700;
     letter-spacing: -0.02em;
-    background: linear-gradient(to right, #ffffff, #9ca3af);
+    background: var(--logo-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -194,7 +370,7 @@ body {
 }
 .filter-btn:hover {
     color: var(--text-main);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--bg-hover);
 }
 .filter-btn.active {
     background: rgba(59, 130, 246, 0.08);
@@ -225,7 +401,7 @@ body {
 }
 .search-box input {
     width: 100%;
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--bg-input);
     border: 1px solid var(--border-color);
     padding: 0.75rem 1rem 0.75rem 2.5rem;
     border-radius: 10px;
@@ -236,8 +412,8 @@ body {
 }
 .search-box input:focus {
     border-color: var(--primary);
-    background: rgba(255, 255, 255, 0.06);
-    box-shadow: 0 0 10px rgba(59, 130, 246, 0.15);
+    background: var(--bg-hover);
+    box-shadow: 0 0 10px var(--primary-glow);
 }
 
 /* General Buttons */
@@ -268,12 +444,12 @@ body {
     transform: translateY(0);
 }
 .btn-secondary {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--bg-btn-secondary);
     color: var(--text-main);
     border: 1px solid var(--border-color);
 }
 .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--bg-btn-secondary-hover);
 }
 
 .footer-credit {
@@ -321,7 +497,7 @@ body {
 .feed-stats {
     font-size: 0.85rem;
     color: var(--text-muted);
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--bg-input);
     border: 1px solid var(--border-color);
     padding: 0.35rem 0.75rem;
     border-radius: 20px;
@@ -451,9 +627,9 @@ body {
 
 .note-card:hover {
     background: var(--bg-surface-hover);
-    border-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--border-hover);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--shadow-hover);
 }
 .note-card.selected {
     background: rgba(59, 130, 246, 0.05);
@@ -535,7 +711,7 @@ body {
 /* HTML formatting within release note body */
 .card-body {
     font-size: 0.92rem;
-    color: rgba(243, 244, 246, 0.9);
+    color: var(--text-main);
     line-height: 1.6;
 }
 .card-body h3 {
@@ -564,8 +740,8 @@ body {
     border-bottom-style: solid;
 }
 .card-body code {
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
     padding: 0.15rem 0.35rem;
     border-radius: 4px;
     font-family: monospace;
@@ -596,7 +772,7 @@ body {
 
 /* Composer Panel (X/Twitter Sandbox Preview) */
 .composer-pane {
-    background: rgba(10, 15, 26, 0.5);
+    background: var(--bg-composer);
     border-left: 1px solid var(--border-color);
     padding: 2rem 1.5rem;
     backdrop-filter: blur(20px);
@@ -620,7 +796,7 @@ body {
 }
 .composer-header i {
     font-size: 1.35rem;
-    color: white;
+    color: var(--text-main);
 }
 .composer-instruction {
     font-size: 0.85rem;
@@ -628,21 +804,22 @@ body {
     line-height: 1.5;
     margin-bottom: 1rem;
     padding: 0.75rem 1rem;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--bg-instruction);
     border: 1px solid var(--border-color);
     border-radius: 8px;
 }
 
 /* X/Twitter Preview Shell */
 .twitter-preview-card {
-    background: #000000;
-    border: 1px solid #2f3336;
+    background: var(--tweet-bg);
+    border: 1px solid var(--tweet-border);
     border-radius: 16px;
     padding: 1rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: var(--transition-normal);
 }
 
 .tweet-user-info {
@@ -653,14 +830,15 @@ body {
 .tweet-avatar {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, #1e293b, #0f172a);
+    background: var(--tweet-avatar-bg);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1rem;
     color: var(--text-muted);
-    border: 1px solid #2f3336;
+    border: 1px solid var(--tweet-border);
+    transition: var(--transition-normal);
 }
 .tweet-user-meta {
     display: flex;
@@ -669,11 +847,13 @@ body {
 .tweet-user-meta .display-name {
     font-weight: 700;
     font-size: 0.92rem;
-    color: #e7e9ea;
+    color: var(--tweet-display-name);
+    transition: var(--transition-normal);
 }
 .tweet-user-meta .username {
     font-size: 0.85rem;
-    color: #71767b;
+    color: var(--tweet-username);
+    transition: var(--transition-normal);
 }
 
 .tweet-textbox-wrapper {
@@ -684,11 +864,12 @@ body {
     background: transparent;
     border: none;
     resize: none;
-    color: #e7e9ea;
+    color: var(--tweet-textarea-color);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 0.98rem;
     line-height: 1.4;
     outline: none;
+    transition: var(--transition-normal);
 }
 #tweet-textarea::placeholder {
     color: #71767b;
@@ -699,8 +880,13 @@ body {
     justify-content: flex-end;
     align-items: center;
     gap: 1rem;
-    border-top: 1px solid #2f3336;
+    border-top: 1px solid var(--tweet-border);
     padding-top: 0.75rem;
+    transition: var(--transition-normal);
+}
+.progress-ring__circle-bg {
+    stroke: var(--tweet-progress-bg);
+    transition: var(--transition-normal);
 }
 
 /* Progress Circle Indicator for Twitter character limit */

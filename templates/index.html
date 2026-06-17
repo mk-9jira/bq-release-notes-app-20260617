@@ -22,14 +22,22 @@
         <!-- Sidebar / Header -->
         <header class="app-header">
             <div class="logo-area">
-                <div class="logo-icon">
-                    <i class="fa-solid fa-database"></i>
-                    <i class="fa-solid fa-bolt bolt-subicon"></i>
+                <div class="logo-brand">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-database"></i>
+                        <i class="fa-solid fa-bolt bolt-subicon"></i>
+                    </div>
+                    <div>
+                        <h1>BigQuery</h1>
+                        <p class="subtitle">Release Notes Hub</p>
+                    </div>
                 </div>
-                <div>
-                    <h1>BigQuery</h1>
-                    <p class="subtitle">Release Notes Hub</p>
-                </div>
+                <!-- Theme Toggle Switch -->
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
+                    <span class="theme-toggle-icon-dark"><i class="fa-solid fa-moon"></i></span>
+                    <span class="theme-toggle-icon-light"><i class="fa-solid fa-sun"></i></span>
+                    <span class="theme-toggle-slider"></span>
+                </button>
             </div>
             
             <!-- Actions & Filters -->
@@ -133,10 +141,10 @@
                         
                         <div class="tweet-footer">
                             <div class="char-count-container">
-                                <svg class="progress-ring" width="24" height="24">
-                                    <circle class="progress-ring__circle-bg" stroke="#1e293b" stroke-width="2" fill="transparent" r="10" cx="12" cy="12"/>
-                                    <circle class="progress-ring__circle" id="char-progress-circle" stroke="#3b82f6" stroke-width="2" fill="transparent" r="10" cx="12" cy="12"/>
-                                </svg>
+                                 <svg class="progress-ring" width="24" height="24">
+                                     <circle class="progress-ring__circle-bg" stroke-width="2" fill="transparent" r="10" cx="12" cy="12"/>
+                                     <circle class="progress-ring__circle" id="char-progress-circle" stroke="#3b82f6" stroke-width="2" fill="transparent" r="10" cx="12" cy="12"/>
+                                 </svg>
                                 <span id="char-counter">280</span>
                             </div>
                             <button id="btn-share-tweet" class="btn btn-tweet" disabled>
