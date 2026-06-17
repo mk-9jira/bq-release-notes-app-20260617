@@ -144,4 +144,31 @@ def get_release_notes():
         }), 500
 
 if __name__ == '__main__':
-    app.run(debug=True, port=8080)
+    import os
+    import sys
+
+    port = 8080
+
+    # 1. コマンドライン引数をチェック (例: python app.py 8085)
+    if len(sys.argv) > 1:
+        try:
+            port = int(sys.argv[1])
+        except ValueError:
+            print(f"Invalid port argument '{sys.argv[1]}'. Using default {port}.")
+    # 2. Flaskのデバッガーによる子プロセス起動ではない（メインプロセス）場合のみ、インタラクティブ入力を受け付ける
+    elif os.environ.get('WERKZEUG_RUN_MAIN') != 'true':
+        try:
+            user_input = input(f"Enter port number [default: {port}]: ").strip()
+            if user_input:
+                port = int(user_input)
+                # 子プロセスに選択されたポートを伝えるため環境変数に格納
+                os.environ['FLASK_RUN_PORT'] = str(port)
+        except (KeyboardInterrupt, EOFError):
+            print(f"\nUsing default port {port}.")
+        except ValueError:
+            print(f"Invalid input. Using default port {port}.")
+    # 3. デバッガーの子プロセスの場合は、環境変数からポートを取得する
+    elif os.environ.get('FLASK_RUN_PORT'):
+        port = int(os.environ.get('FLASK_RUN_PORT'))
+
+    app.run(debug=True, port=port)
